@@ -374,7 +374,7 @@ try{if(!matchMedia("(prefers-reduced-motion:reduce)").matches){document.document
     </div>
     <div class="pill" id="wxTip" hidden></div>
     <div class="err" id="wxErr" hidden></div>
-    <div class="row" style="margin-top:12px"><span class="muted" id="city"></span><span><button class="link" id="cityBtn" type="button" data-i="w_city"></button></span></div>
+    <div class="row" style="margin-top:12px"><span class="muted" id="city"></span><span style="display:flex;gap:14px"><button class="link" id="locBtn" type="button" data-i="w_loc"></button><button class="link" id="cityBtn" type="button" data-i="w_city"></button></span></div>
     <form id="cityForm" hidden><input type="text" id="cityIn" maxlength="60" autocomplete="off" enterkeyhint="search" data-ip="city_prompt" /><button class="add" type="submit" data-i="ok"></button></form>
   </div>
   <div class="glass card"><div class="row"><h3 data-i="w_hours"></h3><button class="rf" id="rf" type="button" data-ia="refresh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 4v4.500h-4.500"/></svg></button></div><div class="hours" id="hours"></div></div>
@@ -411,7 +411,7 @@ try{if(!matchMedia("(prefers-reduced-motion:reduce)").matches){document.document
 <section class="panel" id="p-life">
   <div class="phead"><h2 class="page" data-i="lc_name"></h2></div>
   <div class="glass card hero">
-    <div class="lcmeta" style="margin:0"><div><b id="lfWho"></b><div class="sm" id="lfWhen"></div></div><span class="rule" id="lfRule"></span></div>
+    <div class="lcmeta" style="margin:0"><div><b id="lfWho"></b><div class="sm" id="lfWhen"></div></div></div>
     <div class="hint" id="lfHint"></div>
   </div>
   <div class="skytabs" id="lfTabs"><button class="chip on" type="button" data-t="chart" data-i="lc_t_chart"></button><button class="chip" type="button" data-t="flow" data-i="lc_t_flow"></button><button class="chip" type="button" data-t="pair" data-i="lc_t_pair"></button></div>
@@ -521,7 +521,7 @@ rit:[["播种","适合定一个小目标，写下来就算开始。"],["起步",
 carry:"之前还有 {n} 件没完成 · 带到今天",ok:"确定",f_season:"本季",f_setb:"设置生日看我的星座",
 tile_weather:"天气",tile_fortune:"今日运势",tile_mood:"心情",tile_bday:"生日",
 dayCap:"{y}年第 {n} 天 · 今天已过 {p}%",settings:"设置",refresh:"刷新",
-w_title:"天气",w_feel:"体感",w_hum:"湿度",w_wind:"风速",w_rain:"降雨概率",w_uv:"紫外线",w_sun:"日出 · 日落",w_city:"换城市",w_hours:"未来 12 小时",w_week:"一周天气",
+w_title:"天气",w_feel:"体感",w_hum:"湿度",w_wind:"风速",w_rain:"降雨概率",w_uv:"紫外线",w_sun:"日出 · 日落",w_city:"换城市",w_loc:"定位",loc_ing:"正在定位…",loc_denied:"没有定位权限，请在浏览器或系统设置里允许，或手动换城市",loc_fail:"定位失败，请稍后再试或手动换城市",loc_unsup:"当前环境不支持定位，请手动换城市",loc_ok:"已切换到 {c}",w_hours:"未来 12 小时",w_week:"一周天气",
 today:"今天",w_nodata:"暂无数据",w_loading:"获取中…",w_fail:"天气获取失败，请检查网络后点刷新按钮",w_upd:"更新于 {t}",w_off:"离线",
 tip_rain:"降雨概率 {p}%，记得带伞",tip_hot:"今天偏热，注意防暑",city_prompt:"城市名，如 Penang",city_nf:"没找到这个城市，换个拼写试试",city_net:"网络不通，暂时无法切换城市",
 uv1:"低",uv2:"中",uv3:"高",uv4:"很高",uv5:"极高",
@@ -577,7 +577,7 @@ rit:[["Plant","Set one small goal. Writing it down counts as starting."],["Begin
 carry:"{n} unfinished from before · Bring to today",ok:"OK",f_season:"This season",f_setb:"Add birthday to see your sign",
 tile_weather:"Weather",tile_fortune:"Horoscope",tile_mood:"Mood",tile_bday:"Birthday",
 dayCap:"Day {n} of {y} · {p}% of today has passed",settings:"Settings",refresh:"Refresh",
-w_title:"Weather",w_feel:"Feels like",w_hum:"Humidity",w_wind:"Wind",w_rain:"Rain chance",w_uv:"UV index",w_sun:"Sunrise · Sunset",w_city:"Change city",w_hours:"Next 12 hours",w_week:"7-day forecast",
+w_title:"Weather",w_feel:"Feels like",w_hum:"Humidity",w_wind:"Wind",w_rain:"Rain chance",w_uv:"UV index",w_sun:"Sunrise · Sunset",w_city:"Change city",w_loc:"Locate",loc_ing:"Locating…",loc_denied:"Location permission is off. Allow it in your browser or system settings, or change the city manually",loc_fail:"Couldn't get your location. Try again or change the city manually",loc_unsup:"Location isn't supported here. Change the city manually",loc_ok:"Switched to {c}",w_hours:"Next 12 hours",w_week:"7-day forecast",
 today:"Today",w_nodata:"No data yet",w_loading:"Loading…",w_fail:"Couldn't load the weather. Check your connection and tap refresh.",w_upd:"Updated {t}",w_off:"Offline",
 tip_rain:"{p}% chance of rain. Bring an umbrella",tip_hot:"It's hot today. Stay cool",city_prompt:"City, e.g. Penang",city_nf:"City not found. Try another spelling",city_net:"No connection. Can't change the city right now",
 uv1:"Low",uv2:"Moderate",uv3:"High",uv4:"Very high",uv5:"Extreme",
@@ -1102,6 +1102,32 @@ $("cityForm").onsubmit=async e=>{
   }catch(err){toast(t("city_net"))}
   finally{clearTimeout(tm);btn.disabled=false}
 };
+
+async function locateCity(silent){
+  if(!navigator.geolocation){ if(!silent) toast(t("loc_unsup")); return false }
+  const btn=$("locBtn"); if(btn.disabled) return false; btn.disabled=true; if(!silent) toast(t("loc_ing"));
+  try{
+    const pos=await new Promise((ok,no)=>navigator.geolocation.getCurrentPosition(ok,no,{enableHighAccuracy:false,timeout:10000,maximumAge:30*60000}));
+    const lat=+pos.coords.latitude.toFixed(4), lon=+pos.coords.longitude.toFixed(4);
+    let name=null;
+    try{
+      const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),6000);
+      const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=${lang==="zh"?"zh":"en"}`,{signal:ctl.signal});
+      clearTimeout(tm);
+      if(r.ok){const j=await r.json(); name=j.city||j.locality||j.principalSubdivision||null}
+    }catch(e){}
+    if(!name) name=lang==="zh"?"当前位置":"Current location";
+    const moved=Math.abs(lat-city.lat)>.05||Math.abs(lon-city.lon)>.05||city.name!==name;
+    city={name,lat,lon,auto:true}; store.set("dash_city",city);
+    if(moved){ WX=null; loadWeather(); renderHoroscope(); renderMoon(); if(!silent) toast(t("loc_ok",{c:name})) }
+    else if(!silent) toast(t("loc_ok",{c:name}));
+    return true;
+  }catch(e){
+    if(!silent) toast(t(e&&e.code===1?"loc_denied":"loc_fail"));
+    return false;
+  }finally{ btn.disabled=false }
+}
+$("locBtn").onclick=()=>{hap();sfx("tap");locateCity(false)};
 document.addEventListener("visibilitychange",()=>{
   const vis=document.visibilityState==="visible"; document.documentElement.classList.toggle("away",!vis); if(!vis) return;
   paintTime(); if(!WX||Date.now()-WX.ts>30*60000) loadWeather();
@@ -1436,7 +1462,14 @@ if((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=2) docume
 applyTheme(); applyLang(); setInterval(paintTime,60000);
 go(names[cur],false); setBubble(cur,false);
 document.fonts&&document.fonts.ready.then(()=>{setBubble(cur,false);syncSegs()});
-loadWeather();
+{ const hadCity=!!store.get("dash_city",null);
+  loadWeather();
+  if(!hadCity||city.auto){
+    const go=()=>locateCity(true);
+    if(navigator.permissions&&navigator.permissions.query){
+      navigator.permissions.query({name:"geolocation"}).then(p=>{ if(!hadCity||p.state==="granted") go() }).catch(go);
+    } else go();
+  } }
 const splash=$("splash"), rootEl=document.documentElement;
 let splashDone=false;
 function endSplash(){
@@ -1735,7 +1768,7 @@ function renderChart(){
       +(weak.length?`<div class="sm" style="margin-top:10px">${X('仅散布盘中（影响较弱）：','Scattered only (weaker): ')}${weak.map(u=>`${u.c.join('-')} ${u.n}`).join(X('、',', '))}</div>`:'')):'')
   +card(X('数字分布','Number distribution'),`<div class="dist">${[1,2,3,4,5,6,7,8,9].map(i=>`<div class="${d.count[i]?'':'z'}"><i style="height:${Math.round(d.count[i]/mx*62)}px"></i><b>${i}</b><span>${d.count[i]||''}</span></div>`).join('')}</div>`
     +box('',d.missing.length?X('缺失数字','Missing numbers'):X('数字齐全','All numbers present'),d.missing.length?X(`${list(d.missing)}：${list(d.missing.map(x=>TYPES[x].n))}的能量较少，可借他人或刻意练习补足。`,`${list(d.missing)}: low in the energy of ${list(d.missing.map(x=>TYPES[x].n))}. Borrow it from others or practice it on purpose.`):X('1–9 皆有，能量较均衡。','1–9 all appear, so your energy is fairly balanced.')))
-  +`<div class="glass card"><details class="how"><summary>${X('计算过程与规则','How it is calculated')}</summary><div class="box" style="line-height:1.9;margin-top:8px">${LifeCode.explain(t).join('<br>')}</div>
+  +`<div class="glass card"><details class="how"><summary>${X('计算过程与规则','How it is calculated')}</summary><div class="box" style="line-height:1.9;margin-top:8px"><b>${X('固定规则：','Fixed rule: ')}</b>${RULE()}<br>${LifeCode.explain(t).join('<br>')}</div>
     <p>${RULE_P()}${X('日、月、年前两位、年后两位各自相加并归约到 1–9 得底座四数；日+月 得左中，年前+年后 得右中，两者相加得主性格；日、月分别加左中再合并得内在，年前、年后分别加右中再合并得外显；内在+外显 得综合。联合码按七条三数路径匹配。结果仅供参考。',' Day, month, first two and last two year digits are each added and reduced to 1–9 for the four base numbers. Day+month gives the left middle, the year parts give the right middle, and together they give the core. Day and month each plus the left middle, combined, give the inner code; the year parts each plus the right middle, combined, give the outer code; inner+outer gives the combined code. Combination codes match seven three-number paths. For reference only.')}</p></details></div>`;
 }
 function renderFlow(){
@@ -1775,7 +1808,6 @@ function renderHome(){
 function syncInputs(){
   $('lfWho').textContent=me().name;$('lfWhen').textContent=ok(me().date)?me().date:X('请在设置里填写生日','Add your birthday in Settings');$('lfT').value=LC.target;$('lfBDate').value=LC.b.date;
   $('lfBName').value=LC.b.name==='女友'&&LCEN()?'Partner':LC.b.name;
-  $('lfRule').textContent=X('固定规则：','Fixed rule: ')+RULE();
 }
 function render(){renderHome();renderChart();renderFlow();renderPair()}
 [['lfBName','name'],['lfBDate','date']].forEach(([id,k])=>$(id).addEventListener('input',e=>{LC.b[k]=e.target.value;save();render()}));
